@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    text-align: center;
+    font-family: Arial;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    margin-top: 100px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    color: #fff;
+  }
+
+  a {
+    font-size: 20px;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 20px;
+    border: none;
+  }
+
+  #yes {
+    background-color: #28a745;
+    color: white;
+  }
+
+  #no {
+    background-color: #dc3545;
+    color: white;
+    position: absolute;
+  }
+
+  .heart {
+    position: fixed;
+    color: red;
+    animation: float 4s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+<div id="intro">
+  <h1>Are you sure you want to open this link? 👀</h1>
+  <p><a onclick="start()">👉 click here</a></p>
+</div>
+
+<!-- MAIN CONTENT (hidden initially) -->
+<div id="main" style="display:none;">
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <button id="yes">Yes 😍</button>
+  <button id="no">No 😢</button>
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+  function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  }
+
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const music = document.getElementById("music");
+
+  // Move NO button
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  // YES click
+  yesBtn.onclick = () => {
+    document.body.innerHTML = "<h1>I knew it 😍❤️</h1><h2>Love you 💕</h2>";
+    music.play();
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.innerHTML = "💖";
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }, 300);
+  };
+</script>
+
+</body>
+</html>
